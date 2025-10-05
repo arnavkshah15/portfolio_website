@@ -1,49 +1,22 @@
-import { useRef } from "react";
-import { LazyMotion, domAnimation, useInView } from "framer-motion";
-import { HeadingDivider } from "components";
+import { HeadingDivider, Motion } from "components";
 import { TECHNOLOGIES } from "../../../constants";
 
 export function TechnologiesSection() {
-	const textRef = useRef(null);
-	const stackRef = useRef(null);
-	const isTextInView = useInView(textRef, { once: true });
-	const isStackInView = useInView(stackRef, { once: true });
-
 	return (
-		<LazyMotion features={domAnimation}>
-			<section id="tech" className="section">
-				<HeadingDivider title="Technologies" />
-				<p
-					ref={textRef}
-					tabIndex="0"
-					className="my-5 text-2xl"
-					style={{
-						transform: isTextInView ? "none" : "translateX(-200px)",
-						opacity: isTextInView ? 1 : 0,
-						transition: "all 0.9s cubic-bezier(0.17, 0.55, 0.55, 1) 0.5s"
-					}}
-				>
+		<section id="tech" className="section">
+			<HeadingDivider title="Technologies" />
+			<Motion>
+				<p tabIndex="0" className="my-5 text-2xl">
 					I work with the following technologies and tools:
 				</p>
+			</Motion>
 
-				{!!TECHNOLOGIES.length && (
-					<div className="mt-10 grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-10">
-						{TECHNOLOGIES.map((tech, index) => {
-							return (
-								<div
-									key={tech.category}
-									ref={stackRef}
-									className="flex flex-col gap-4 flex-1 md:flex-auto"
-									style={{
-										transform: isStackInView
-											? "none"
-											: `${index === 0 ? "translateY(250px)" : `translateY(${200 / index}px)`}`,
-										opacity: isStackInView ? 1 : 0,
-										transition: `all 0.9s cubic-bezier(0.17, 0.55, 0.55, 1) ${
-											index === 0 ? 0 : 0.5 * index
-										}s`
-									}}
-								>
+			{!!TECHNOLOGIES.length && (
+				<div className="mt-10 grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-10">
+					{TECHNOLOGIES.map((tech, index) => {
+						return (
+							<Motion key={tech.category} delay={index * 0.25}>
+								<div className="flex flex-col gap-4 flex-1 md:flex-auto">
 									<h3 tabIndex="0" className="text-2xl font-bold">
 										{tech.category}
 									</h3>
@@ -63,11 +36,11 @@ export function TechnologiesSection() {
 										))}
 									</div>
 								</div>
-							);
-						})}
-					</div>
-				)}
-			</section>
-		</LazyMotion>
+							</Motion>
+						);
+					})}
+				</div>
+			)}
+		</section>
 	);
 }
